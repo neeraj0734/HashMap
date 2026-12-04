@@ -19,6 +19,25 @@ const hashFunction = function (key) {
     return hashValue;
 };
 
+const put = function (hashTable, key, value) {
+    const { size, buckets } = hashTable;
+    const hashValue = hashFunction(key);
+    const buckIdx = getBucketIndex(hashValue, size);
+
+    if (!buckets[buckIdx]) {
+        buckets[buckIdx] = [];
+    }
+
+    for (const bucket of buckets[buckIdx]) {
+        if (bucket[0] === key) {
+            bucket[1] = value;
+            return;
+        }
+    }
+
+    buckets[buckIdx].push([key, value]);
+};
+
 const hashTable = createObject(10);
 
 console.table(hashTable.buckets);
