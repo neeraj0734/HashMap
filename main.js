@@ -6,6 +6,10 @@ const gd = require("./generate_data");
 let state = true;
 
 const main = function () {
+    console.log("_".repeat(30));
+    console.log(" ".repeat(10) + " HASH MAP " + " ".repeat(10));
+    console.log("_".repeat(30));
+
     console.log("1. Insert");
     console.log("2. update");
     console.log("3. view data");
@@ -14,7 +18,7 @@ const main = function () {
     console.log("6. Linear search");
     console.log("7. Exit");
 
-    const employeesData = gd.generateEmployees(1000000);
+    const employeesData = gd.generateEmployees(10000000);
     const hashTable = h.createObject(100000);
     h.populateHashTable(hashTable, employeesData);
 
