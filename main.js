@@ -1,6 +1,7 @@
 const prompt = require("prompt-sync")({ sigint: true });
 const h = require("./hashmap");
 const op = require("./operation");
+const gd = require("./generate_data");
 
 let state = true;
 
@@ -10,9 +11,12 @@ const main = function () {
     console.log("3. view data");
     console.log("4. delete");
     console.log("5. view table");
-    console.log("6. Exit");
+    console.log("6. Linear search");
+    console.log("7. Exit");
 
-    const hashTable = h.createObject(10);
+    const employeesData = gd.generateEmployees(1000000);
+    const hashTable = h.createObject(100000);
+    h.populateHashTable(hashTable, employeesData);
 
     while (state) {
         const operation = prompt("Operation Number :");
@@ -29,6 +33,7 @@ const main = function () {
 
             case 3:
                 op.retrieveData(hashTable);
+                console.timeEnd("taken time: ");
                 break;
 
             case 4:
@@ -40,6 +45,10 @@ const main = function () {
                 break;
 
             case 6:
+                op.linearSearch(employeesData);
+                break;
+
+            case 7:
                 state = false;
                 break;
 

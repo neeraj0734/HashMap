@@ -19,6 +19,21 @@ const hashFunction = function (key) {
     return hashValue;
 };
 
+const populateHashTable = function (hashTable, data) {
+    const { size, buckets } = hashTable;
+
+    for (const element of data) {
+        const hashValue = hashFunction(element[0]);
+        const buckIdx = getBucketIndex(hashValue, size);
+
+        if (!buckets[buckIdx]) {
+            buckets[buckIdx] = [];
+        }
+
+        buckets[buckIdx].push([element[0], element[1]]);
+    }
+};
+
 const put = function (hashTable, key, value) {
     const { size, buckets } = hashTable;
     const hashValue = hashFunction(key);
@@ -77,6 +92,7 @@ const del = function (hashTable, key) {
 };
 
 module.exports = {
+    populateHashTable,
     createObject,
     get,
     del,
