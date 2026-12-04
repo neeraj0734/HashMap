@@ -1,8 +1,15 @@
 const prompt = require("prompt-sync")({ sigint: true });
 const h = require("./hashmap");
 
-function completionStatus() {
-    console.log("operation executed !");
+function completionStatus(res) {
+    if (res) {
+        const { data, status } = res;
+        if (!status) {
+            console.log(`Data for key: ${data} does not exists!`);
+        }
+    } else {
+        console.log("operation executed !");
+    }
     console.log("\n");
 }
 
@@ -20,19 +27,21 @@ const retrieveData = (hashTable) => {
 
     const key = prompt("key : ");
     const data = h.get(hashTable, key);
-    console.log("Data :", data);
 
-    completionStatus();
+    if (data.status) {
+        console.log("Data :", data.data);
+    }
+
+    completionStatus(data);
 };
 
 const deleteData = (hashTable) => {
     console.log("Operation inputs :");
 
     const key = prompt("key : ");
-    h.del(hashTable, key);
-    console.log("Data :", data);
+    const res = h.del(hashTable, key);
 
-    completionStatus();
+    completionStatus(res);
 };
 
 module.exports = {

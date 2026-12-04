@@ -44,16 +44,16 @@ const get = function (hashTable, key) {
     const buckIdx = getBucketIndex(hashValue, size);
 
     if (!buckets[buckIdx]) {
-        return undefined;
+        return { data: key, status: false };
     }
 
     for (const entry of buckets[buckIdx]) {
         if (entry[0] === key) {
-            return entry[1];
+            return { data: entry[1], status: true };
         }
     }
 
-    return undefined;
+    return { data: key, status: false };
 };
 
 const del = function (hashTable, key) {
@@ -62,16 +62,18 @@ const del = function (hashTable, key) {
     const buckIdx = getBucketIndex(hashValue, size);
 
     if (!buckets[buckIdx]) {
-        return;
+        return { data: key, status: false, opCode: 4 };
     }
 
     for (let idx = 0; idx < buckets[buckIdx].length; idx++) {
-        if (buckets[buckIdx][idx][0] === key) {
-            buckets[buckIdx].splice(idx, 1);
-            return;
+        const bucket = buckets[buckIdx];
+        if (bucket[idx][0] === key) {
+            bucket.splice(idx, 1);
+            return { data: bucket[idx], status: true, opCode: 4 };
         }
     }
-    return;
+
+    return { data: key, status: false, opCode: 4 };
 };
 
 module.exports = {
