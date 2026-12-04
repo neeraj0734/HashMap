@@ -74,6 +74,9 @@ const del = function (hashTable, key) {
     return;
 };
 
-const hashTable = createObject(10);
-
-console.table(hashTable.buckets);
+module.exports = {
+    createObject,
+    get,
+    del,
+    put,
+};
